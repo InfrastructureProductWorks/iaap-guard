@@ -291,6 +291,7 @@ jobs:
               raise SystemExit("sanitized alarm-record integrity failed")
 
           allowed_portfolio_references = {
+              ".github",
               "ai-powered-infrastructure-as-a-product",
               "backstage-infrastructure-product-storefront-poc",
               "composite-ai-infrastructure-product-poc",
