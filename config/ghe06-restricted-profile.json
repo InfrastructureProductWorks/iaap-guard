@@ -17,6 +17,7 @@
     "ghe01-portability-contract.yml",
     "portfolio-status.yml",
     "root-readme-links.yml",
-    "validate.yml"
+    "validate.yml",
+    "work-item-progress.yml"
   ]
 }

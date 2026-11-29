@@ -1,0 +1,88 @@
+name: Work-item progress automation
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize, ready_for_review, converted_to_draft]
+  pull_request_review:
+    types: [submitted, dismissed]
+  workflow_run:
+    workflows:
+      - "Phase 9 action and deterministic core validation"
+    types: [completed]
+  push:
+    branches: [main]
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      event_type:
+        description: Explicit progress event type (hosted_verification_passed, hosted_verification_failed, rollback_completed, acceptance_recorded)
+        required: true
+        type: choice
+        options:
+          - hosted_verification_passed
+          - hosted_verification_failed
+          - rollback_completed
+          - acceptance_recorded
+      work_items:
+        description: Optional comma-separated work-item keys (e.g. IPW-9001)
+        required: false
+        type: string
+        default: ""
+      environment_name:
+        description: Target environment name (e.g. test-staging)
+        required: false
+        type: string
+        default: "test-staging"
+      deployment_id:
+        description: Optional deployment ID associated with verification or rollback
+        required: false
+        type: string
+        default: ""
+      artifact_name:
+        description: Optional immutable artifact name
+        required: false
+        type: string
+        default: ""
+      artifact_digest:
+        description: Optional sha256 artifact digest
+        required: false
+        type: string
+        default: ""
+      summary:
+        description: Optional human-readable event summary
+        required: false
+        type: string
+        default: ""
+      synthetic:
+        description: Mark emitted record as synthetic
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  linkage-check:
+    if: github.event_name == 'pull_request'
+    uses: InfrastructureProductWorks/.github/.github/workflows/work-item-linkage-check.yml@a9eb1f25fff1731fce7c9085774b775bd6e6bb4d
+    with:
+      require_link: false
+      helper_ref: a9eb1f25fff1731fce7c9085774b775bd6e6bb4d
+
+  capture-progress:
+    if: github.event_name != 'pull_request'
+    uses: InfrastructureProductWorks/.github/.github/workflows/work-item-progress.yml@a9eb1f25fff1731fce7c9085774b775bd6e6bb4d
+    with:
+      event_type: ${{ inputs.event_type || '' }}
+      work_items: ${{ inputs.work_items || '' }}
+      environment_name: ${{ inputs.environment_name || '' }}
+      deployment_id: ${{ inputs.deployment_id || '' }}
+      artifact_name: ${{ inputs.artifact_name || '' }}
+      artifact_digest: ${{ inputs.artifact_digest || '' }}
+      summary: ${{ inputs.summary || '' }}
+      synthetic: ${{ inputs.synthetic == true }}
+      helper_ref: a9eb1f25fff1731fce7c9085774b775bd6e6bb4d
