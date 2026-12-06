@@ -28,7 +28,7 @@ The hosted adapter checks GitHub's cryptographic webhook signature before proces
 
 ## Storage and retention
 
-The current Lambda deployment template configures **14 days of retention for its designated CloudWatch log group**. This setting does **not** describe or guarantee retention of GitHub webhook delivery records, GitHub Checks, AWS service-level logs, backups, repository content held by GitHub, or other provider records. The evaluation implementation uses temporary storage for repository archive processing. The current Marketplace event handler does not persist purchase account data. The service does not promise a single universal deletion period across GitHub, AWS, or provider backups.
+The hosted App is configured to retain entries in its designated CloudWatch log group for **14 days**, as verified on December 6, 2026. The Lambda deployment template also defaults to 14 days and can be overridden per deployment. This setting does **not** describe or guarantee retention of GitHub webhook delivery records, GitHub Checks, AWS service-level logs, backups, repository content held by GitHub, or other provider records. The evaluation implementation uses temporary storage for repository archive processing. The current Marketplace event handler does not persist purchase account data. The service does not promise a single universal deletion period across GitHub, AWS, or provider backups.
 
 Published Check results remain in GitHub subject to repository permissions and GitHub's retention and deletion controls. Repository owners can revoke the App's access through GitHub, but uninstalling the App should not be assumed to delete previously published GitHub Check records or provider-held logs.
 
