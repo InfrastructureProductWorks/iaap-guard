@@ -1,6 +1,6 @@
 # IaaP Guard GitHub App — Privacy Notice
 
-**Last updated:** November 14, 2026  
+**Last updated:** December 6, 2026  
 **Service operator:** Infrastructure Product Works (IPW)  
 **Applies to:** The hosted [IaaP Guard GitHub App](https://github.com/apps/iaap-guard), not the separate IPW website or its demonstrations.
 
@@ -28,13 +28,13 @@ The hosted adapter checks GitHub's cryptographic webhook signature before proces
 
 ## Storage and retention
 
-The current Lambda deployment template configures **14 days of retention for its designated CloudWatch log group**. This setting does **not** describe or guarantee retention of GitHub webhook delivery records, GitHub Checks, AWS service-level logs, backups, repository content held by GitHub, or other provider records. The evaluation implementation uses temporary storage for repository archive processing. The current Marketplace event handler does not persist purchase account data. The service does not promise a single universal deletion period across GitHub, AWS, or provider backups.
+The Lambda deployment template defaults to **14 days of retention for its designated CloudWatch log group**. A deployment can override that default. This setting does **not** describe or guarantee retention of GitHub webhook delivery records, GitHub Checks, AWS service-level logs, backups, repository content held by GitHub, or other provider records. The evaluation implementation uses temporary storage for repository archive processing. The current Marketplace event handler does not persist purchase account data. The service does not promise a single universal deletion period across GitHub, AWS, or provider backups.
 
 Published Check results remain in GitHub subject to repository permissions and GitHub's retention and deletion controls. Repository owners can revoke the App's access through GitHub, but uninstalling the App should not be assumed to delete previously published GitHub Check records or provider-held logs.
 
 ## Requests and support
 
-For product questions and privacy-related requests, use the [public support instructions](SUPPORT.md) to initiate a non-sensitive inquiry. **Do not include credentials, private repository contents, sensitive personal information, or identity documents in public GitHub issues.** For security reports, use private vulnerability reporting. A monitored direct privacy contact channel and any identity verification needed for a request should be established before sensitive details are exchanged. Requests will be assessed in light of the records, access controls, and provider mechanisms actually available; this notice does not promise immediate erasure of provider backups or GitHub records.
+For privacy requests about the hosted App, email [office@InfrastructureProductWorks.com](mailto:office@InfrastructureProductWorks.com). Describe the request without sending credentials, private repository contents, sensitive personal information, or identity documents. If verification is needed, ask how to provide it privately. Use [GitHub Issues for non-sensitive product support](SUPPORT.md) and [private vulnerability reporting](../SECURITY.md) for suspected vulnerabilities. Requests will be assessed in light of the records, access controls, and provider mechanisms actually available; this notice does not promise immediate erasure of provider backups or GitHub records.
 
 ## Other uses and updates
 
