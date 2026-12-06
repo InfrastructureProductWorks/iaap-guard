@@ -4,8 +4,6 @@
 
 **Need help with the hosted IaaP Guard GitHub App?** [Open a support request in GitHub Issues](https://github.com/InfrastructureProductWorks/iaap-guard/issues/new). This is the public customer support channel for installation, missing or unexpected `IaaP Guard / Architecture` Checks, configuration, documentation, and product behavior. Sign in to GitHub, select **New issue**, describe your question or problem, and submit it. The Infrastructure Product Works maintainers can respond in that issue; use the issue thread to follow up.
 
-The free GitHub Marketplace App receives best-effort support through GitHub Issues. There is no guaranteed response time or response SLA. For privacy requests, use the email address in the [Guard Privacy Notice](PRIVACY.md).
-
 When filing, include the repository name if it is public, the pull-request number, the expected behavior, the observed Check result, and reproduction steps **without confidential data**. If you cannot share the details publicly, do not post them in an issue; first request a private contact path using a non-sensitive public issue. For suspected vulnerabilities, use the private reporting route below.
 
 
@@ -26,6 +24,10 @@ operator action, immutable evidence, and production-gate decision using
 [Environment compatibility Q&A](ENVIRONMENT-COMPATIBILITY-QA.md). Availability,
 capacity, upgrades, recovery, monitoring, and operational ownership must be qualified
 through [Production readiness and operations Q&A](PRODUCTION-READINESS-QA.md).
+
+## Free GitHub Marketplace support posture
+
+The hosted IaaP Guard GitHub App is distributed **free of charge** through GitHub Marketplace and is provided on a **best-effort basis** through GitHub Issues with **no guaranteed response-time SLA, uptime guarantee, or 24/7 on-call commitment**. Planned maintenance notices, supported-contract updates, and deprecation or end-of-life notices are published in this repository under [CUSTOMER-UPDATES.md](CUSTOMER-UPDATES.md). Separate Readiness Diagnostic or dedicated enterprise support engagements require an independent written agreement.
 
 ## Security reports
 
