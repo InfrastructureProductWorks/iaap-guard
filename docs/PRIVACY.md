@@ -1,6 +1,6 @@
 # IaaP Guard GitHub App — Privacy Notice
 
-**Last updated:** November 14, 2026  
+**Last updated:** December 6, 2026  
 **Service operator:** Infrastructure Product Works (IPW)  
 **Applies to:** The hosted [IaaP Guard GitHub App](https://github.com/apps/iaap-guard), not the separate IPW website or its demonstrations.
 
@@ -34,7 +34,7 @@ Published Check results remain in GitHub subject to repository permissions and G
 
 ## Requests and support
 
-For product questions and privacy-related requests, use the [public support instructions](SUPPORT.md) to initiate a non-sensitive inquiry. **Do not include credentials, private repository contents, sensitive personal information, or identity documents in public GitHub issues.** For security reports, use private vulnerability reporting. A monitored direct privacy contact channel and any identity verification needed for a request should be established before sensitive details are exchanged. Requests will be assessed in light of the records, access controls, and provider mechanisms actually available; this notice does not promise immediate erasure of provider backups or GitHub records.
+For privacy-related inquiries or requests regarding access, correction, retention, or deletion, contact **`office@InfrastructureProductWorks.com`** directly. For non-sensitive product questions, use the [public support instructions](SUPPORT.md). **Do not include credentials, private repository contents, sensitive personal information, or identity documents in public GitHub issues.** For security reports, use [GitHub Private Vulnerability Reporting](../SECURITY.md). Identity verification may be requested before acting on a privacy request. Requests will be assessed in light of the records, access controls, and provider mechanisms actually available; this notice does not promise immediate erasure of provider backups or GitHub records.
 
 ## Other uses and updates
 

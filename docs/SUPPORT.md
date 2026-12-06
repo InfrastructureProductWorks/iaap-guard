@@ -25,6 +25,10 @@ operator action, immutable evidence, and production-gate decision using
 capacity, upgrades, recovery, monitoring, and operational ownership must be qualified
 through [Production readiness and operations Q&A](PRODUCTION-READINESS-QA.md).
 
+## Free GitHub Marketplace support posture
+
+The hosted IaaP Guard GitHub App is distributed **free of charge** through GitHub Marketplace and is provided on a **best-effort basis** through GitHub Issues with **no guaranteed response-time SLA, uptime guarantee, or 24/7 on-call commitment**. Planned maintenance notices, supported-contract updates, and deprecation or end-of-life notices are published in this repository under [CUSTOMER-UPDATES.md](CUSTOMER-UPDATES.md). Separate Readiness Diagnostic or dedicated enterprise support engagements require an independent written agreement.
+
 ## Security reports
 
 Use GitHub Private Vulnerability Reporting for suspected vulnerabilities. Never post credentials, tokens, webhook payloads, private repository content, or exploit details in a public issue.
