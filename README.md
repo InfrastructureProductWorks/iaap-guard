@@ -2,7 +2,9 @@
 
 > **IaaS is what you buy. Infrastructure-as-a-Product is what you build. IaaP Guard helps teams keep building it that way.**
 
-IaaP Guard is a hosted GitHub App for deterministic Infrastructure-as-a-Product architecture review, evidence continuity, and trusted multi-repository product assessment.
+**Get architecture findings in your GitHub PR without maintaining another scanner.**
+
+IaaP Guard is a hosted GitHub App for deterministic Infrastructure-as-a-Product architecture review, advisory PR-base Evidence Continuity, and trusted multi-repository product assessment—delivered directly as a pull-request Check with no workflow YAML to maintain per repository and no self-hosted scanner to operate.
 
 ## Use IaaP Guard
 
@@ -11,7 +13,7 @@ Install the hosted App from [github.com/apps/iaap-guard](https://github.com/apps
 For supported pull-request events, the App publishes the `IaaP Guard / Architecture` Check with:
 
 - an architecture conclusion and coverage score;
-- normalized findings and bounded recommendations;
+- normalized findings, bounded recommendations, and a structured remediation checklist;
 - advisory PR-base Evidence Continuity;
 - trusted multi-repository product context when reciprocal product scope is configured; and
 - immutable repository and revision evidence.
@@ -21,6 +23,18 @@ The App requires only repository metadata read, contents read, pull-request read
 Read [adoption prerequisites](docs/ADOPTION-PREREQUISITES.md), [customer update lifecycle](docs/CUSTOMER-UPDATES.md), [known limits](docs/KNOWN-LIMITS.md), [environment compatibility Q&A](docs/ENVIRONMENT-COMPATIBILITY-QA.md), [production readiness and operations Q&A](docs/PRODUCTION-READINESS-QA.md), and [support guidance](docs/SUPPORT.md) before the first live evaluation or production-qualification decision.
 
 For the minimum trusted cloud-foundation starting point, readiness gates, responsibilities, and Composite AI's bounded advisory role, use the [authoritative IaaP Bootstrap and Foundation Readiness package](https://github.com/InfrastructureProductWorks/ai-powered-infrastructure-as-a-product/tree/main/docs/bootstrap-foundation-readiness). It is upstream guidance and does not add foundation-readiness rules, cloud access, provisioning, approval, or risk-acceptance authority to Guard V1.
+
+## Example PR walkthrough (sanitized)
+
+The example below illustrates one sanitized pull request moving from first finding to corrected result under public ruleset `iaap-guard/v0.1.2` and scoring `coverage/v1` (illustrative synthetic example; not customer data or a production deployment claim).
+
+1. **First finding (Commit 1):** A pull request adds low-level platform fields (`providerConfigRef` and `deletionPolicy`) directly into a consumer-facing Backstage `Template`:
+   - `IaaP Guard / Architecture — FAIL` · score **`83`** · findings **`2`** (`FAIL IAP-P001` exposing implementation machinery, `FAIL IAP-P002` exposing consumer-selectable lifecycle policy)
+   - Inline recommendations and a structured remediation checklist point directly to the offending lines in `templates/payments-environment/template.yaml`
+   - Advisory PR-base Evidence Continuity reports **`REVIEW REQUIRED`** (`guard_material_change_detected`, `2 introduced / 0 resolved`)
+2. **Corrected result (Commit 2):** The author removes the two implementation fields so the consumer contract keeps only product-level inputs (`environment`, `region`, `owner`, `costCenter`):
+   - `IaaP Guard / Architecture — PASS` · score **`100`** · findings **`0`**
+   - Advisory PR-base Evidence Continuity reports **`SUPPORTED`** (`no_guard_material_change_detected`, `0 introduced / 0 resolved` against the PR base)
 
 ## Composite Action retired
 
